@@ -1,0 +1,14 @@
+# Copy to conf/watchlist.yml and edit. Changes are picked up on the next run.
+projects:
+  - name: auction-api
+    packages:
+      # Versions must be exact (no ^, ~ or ranges) and quoted.
+      - { ecosystem: Maven, name: "org.springframework:spring-core", version: "6.1.5" }
+      - { ecosystem: npm, name: "lodash", version: "4.17.21" }
+
+# Used by the EARLY tier (not active yet).
+products:
+  - vendor: "VMware"
+    product: "Spring Framework"
+    keywords: ["spring framework", "spring-core"]
+    projects: [auction-api]   # optional

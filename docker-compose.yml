@@ -1,0 +1,24 @@
+services:
+  vulnwatch:
+    build: .
+    image: vulnwatch:latest
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - vulnwatch-data:/data
+      # Mount the directory, not the file: editors that replace the file would
+      # otherwise leave the container reading the old copy.
+      # Writable because the web UI saves here (chown 10001 on the host).
+      - ./conf:/conf
+    ports:
+      # Web UI, only served when VULNWATCH_UI_PASSWORD is set. Plain HTTP:
+      # keep it on the internal network or put a TLS proxy in front.
+      - "8080:8080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  vulnwatch-data:

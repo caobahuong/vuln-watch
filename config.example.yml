@@ -1,0 +1,16 @@
+# Optional. Copy to conf/config.yml; every value below is the default.
+# Re-read while running; the web UI edits this file.
+schedule:
+  confirmed_interval_minutes: 30
+  heartbeat_time: "08:30"   # Asia/Ho_Chi_Minh
+http:
+  timeout_seconds: 30
+  retries: 3
+sources:          # OSV is always on
+  kev: true
+  epss: true
+severity:
+  epss_critical_threshold: 0.5
+notify:
+  levels: [CRITICAL, HIGH, MEDIUM, LOW, UNKNOWN]   # which levels ping
+  routing: { CRITICAL: critical }                  # others go to "default"
